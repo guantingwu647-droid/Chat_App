@@ -1,5 +1,6 @@
 import { env } from '#configs/env.js';
 import { logger } from '#configs/logger.js';
+import { initUserModel } from '#users/users.model.js';
 import { subscribeShutdown } from '#utils/shutdown.js';
 import { Sequelize } from 'sequelize';
 
@@ -40,6 +41,7 @@ export const dbConnect = async () => {
         const endTime = Date.now();
         const connectionTime = endTime - startTime;
         subscribeShutdown(() => dbDisconnect());
+        initUserModel(sequelize);
         logger.info(`Database connection time: ${connectionTime} ms`);
         logger.info('Database connected successfully');
     } catch (error) {
