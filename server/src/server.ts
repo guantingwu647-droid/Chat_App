@@ -1,0 +1,52 @@
+import http from 'http';
+import express from 'express';
+import morgan from 'morgan';
+import cookieParser from 'cookie-parser';
+import { ApolloServer } from '@apollo/server';
+import { expressMiddleware } from '@as-integrations/express5';
+import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
+import { notFoundHandler } from '#middlewares/not-found-handler.js';
+
+export const initializeApp = async () => {
+    const app = express();
+    const httpServer = http.createServer(app);
+
+    // Cookie parser middleware
+    app.use(cookieParser());
+    // Body parser middleware
+    app.use(express.json());
+
+    // HTTP request logger middleware
+    app.use(
+        morgan(':method :url :status :res[content-length] - :response-time ms'),
+    ); // Log to console
+
+    // Healthy check endpoint
+    app.get('/health', (_req, res) => {
+        res.status(200).json({
+            status: 'OK',
+            service: 'Chat App API',
+            timestamp: new Date().toISOString(),
+        });
+    });
+    // GraphQL Server
+    const server = new ApolloServer({
+        typeDefs: `
+        type Query {
+            hello: String
+        }`,
+        resolvers: {
+            Query: {
+                hello: () => 'Hello World!',
+            },
+        },
+        plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
+    });
+
+    await server.start();
+    // GraphQL endpoint
+    app.use('/graphql', expressMiddleware(server));
+    // Not found handler
+    app.use(notFoundHandler);
+    return httpServer;
+};
