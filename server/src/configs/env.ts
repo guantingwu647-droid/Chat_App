@@ -42,6 +42,17 @@ const EnvSchema = z.object({
     ACCESS_TOKEN_EXPIRES_IN: z.string(
         'ACCESS_TOKEN_EXPIRES_IN must be a string',
     ),
+    DB_HOST: z.string('DB_HOST must be a string'),
+    DB_PORT: z.coerce
+        .number({
+            error: 'DB_PORT must be a number',
+        })
+        .int()
+        .positive('DB_PORT must be a positive integer')
+        .default(3306),
+    DB_USER: z.string('DB_USER must be a string'),
+    DB_PASSWORD: z.string('DB_PASSWORD must be a string'),
+    DB_NAME: z.string('DB_NAME must be a string'),
 });
 
 const result = EnvSchema.safeParse(process.env);

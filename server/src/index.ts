@@ -5,6 +5,7 @@ import { logger } from '#configs/logger.js';
 import { shutdown, subscribeShutdown } from '#utils/shutdown.js';
 import { shutdownInstrumentation } from './instrumentation.js';
 import { env } from '#configs/env.js';
+import { dbConnect } from '#db/index.js';
 
 class AppServer {
     private static instance: AppServer;
@@ -28,6 +29,7 @@ class AppServer {
         try {
             // Subscribe shutdown instrumentation
             subscribeShutdown(shutdownInstrumentation);
+            await dbConnect();
             this.server = await initializeApp();
             this.server.listen(env.PORT, () => {
                 logger.info(

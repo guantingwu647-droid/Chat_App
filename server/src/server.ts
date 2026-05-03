@@ -19,7 +19,7 @@ export const initializeApp = async () => {
     // HTTP request logger middleware
     app.use(
         morgan(':method :url :status :res[content-length] - :response-time ms'),
-    ); // Log to console
+    );
 
     // Healthy check endpoint
     app.get('/health', (_req, res) => {
