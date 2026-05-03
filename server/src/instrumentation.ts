@@ -25,3 +25,7 @@ const sdk = new NodeSDK({
 });
 
 sdk.start();
+
+export const shutdownInstrumentation = async (): Promise<void> => {
+    await sdk.shutdown();
+};
