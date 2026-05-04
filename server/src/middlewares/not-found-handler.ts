@@ -1,4 +1,4 @@
-import { responseEnvelope } from '#utils/responseEnvelope.js';
+import { responseEnvelope } from '#utils/response-envelope.js';
 import { ERROR_CODE } from '#types/index.js';
 import { RequestHandler } from 'express';
 import { logger } from '#configs/logger.js';

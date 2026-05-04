@@ -1,3 +1,5 @@
+import { Response } from 'express';
+
 export enum ERROR_CODE {
     BAD_REQUEST = 400,
     NOT_FOUND = 404,
@@ -31,4 +33,27 @@ export type ResponseStructure = {
     meta: {
         timestamp: string;
     };
+};
+
+export type SuccessResponse<T> = {
+    res: Response;
+    data: T;
+    statusCode?: number;
+};
+
+export type ValidationError = {
+    field: string;
+    value: string;
+};
+
+export type Payload = {
+    sub: string;
+    token_version: number;
+};
+
+export type AuthPayload = {
+    sub: string;
+    token_version: number;
+    iat: number;
+    exp: number;
 };
