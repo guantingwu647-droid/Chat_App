@@ -1,8 +1,25 @@
-import { DataTypes, Sequelize } from 'sequelize';
+import {
+    CreationOptional,
+    DataTypes,
+    InferAttributes,
+    InferCreationAttributes,
+    Model,
+    Sequelize,
+} from 'sequelize';
+
+export class UserModel extends Model<
+    InferAttributes<UserModel>,
+    InferCreationAttributes<UserModel>
+> {
+    declare id: CreationOptional<number>;
+    declare username: string;
+    declare email: string;
+    declare password: string;
+    declare token_version: CreationOptional<number>;
+}
 
 export const initUserModel = (sequelize: Sequelize) => {
-    const User = sequelize.define(
-        'User',
+    UserModel.init(
         {
             id: {
                 type: DataTypes.INTEGER,
@@ -12,7 +29,6 @@ export const initUserModel = (sequelize: Sequelize) => {
             username: {
                 type: DataTypes.STRING(100),
                 allowNull: false,
-                unique: true,
             },
             email: {
                 type: DataTypes.STRING(60),
@@ -30,10 +46,11 @@ export const initUserModel = (sequelize: Sequelize) => {
             },
         },
         {
+            sequelize, // Pass the connection here
             tableName: 'users',
-            timestamps: true, // Automatically adds createdAt and updatedAt fields
+            timestamps: true,
         },
     );
 
-    return User;
+    return UserModel;
 };

@@ -6,6 +6,8 @@ import { ApolloServer } from '@apollo/server';
 import { expressMiddleware } from '@as-integrations/express5';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { notFoundHandler } from '#middlewares/not-found-handler.js';
+import { userContainer } from '#users/users.container.js';
+import { errorHandler } from '#middlewares/error-handler.js';
 
 export const initializeApp = async () => {
     const app = express();
@@ -46,7 +48,11 @@ export const initializeApp = async () => {
     await server.start();
     // GraphQL endpoint
     app.use('/graphql', expressMiddleware(server));
+
+    app.use('/api/v1/users', userContainer.getRouter());
     // Not found handler
     app.use(notFoundHandler);
+    // Error handler
+    app.use(errorHandler);
     return httpServer;
 };
