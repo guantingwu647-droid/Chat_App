@@ -42,6 +42,7 @@ export const dbConnect = async () => {
         subscribeShutdown(() => dbDisconnect());
         logger.info(`Database connection time: ${connectionTime} ms`);
         logger.info('Database connected successfully');
+        return sequelize;
     } catch (error) {
         const endTime = Date.now();
         const connectionTime = endTime - startTime;

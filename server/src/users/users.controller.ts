@@ -86,11 +86,7 @@ export class UserController extends BaseController {
     }
 
     async logoutAll(req: Request, res: Response, _next: NextFunction) {
-        const logoutInfo = {
-            sub: req.user.sub,
-            token_version: req.user.token_version,
-        };
-        await this.userService.logoutAll(logoutInfo);
+        await this.userService.logoutAll(req.user);
         const data = { message: 'Logout all successfully' };
         const successResponse = { res, data };
         this.ok(successResponse);

@@ -17,6 +17,7 @@ export type ErrorObject = {
     status: string;
     code: ERROR_CODE;
     detail: string;
+    errors?: ValidationError[];
 };
 
 export type Data = null | any;
