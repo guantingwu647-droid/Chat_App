@@ -14,11 +14,19 @@ const devFormat = printf(({ level, message, service, timestamp }: any) => {
 const logFormat =
     env.NODE_ENV === 'development' ? combine(timestamp(), devFormat) : json();
 
+// Define transports
+const activeTransports: winston.transport[] = [new transports.Console()];
+
+// Only add Logtail if we are NOT in a test environment
+if (env.NODE_ENV !== 'test') {
+    activeTransports.push(new LogtailTransport(centralLog));
+}
+
 export const logger = winston.createLogger({
     level: env.LOG_LEVEL,
     defaultMeta: { service: 'ChatApp_Server' },
     format: combine(logFormat, errors({ stack: true })),
-    transports: [new transports.Console(), new LogtailTransport(centralLog)],
+    transports: activeTransports,
     exceptionHandlers: [
         new transports.Console(),
         new LogtailTransport(centralLog),

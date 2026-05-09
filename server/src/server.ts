@@ -1,6 +1,7 @@
 import http from 'http';
 import express from 'express';
 import morgan from 'morgan';
+import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware } from '@as-integrations/express5';
@@ -8,11 +9,13 @@ import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHt
 import { notFoundHandler } from '#middlewares/not-found-handler.js';
 import { userContainer } from '#users/users.container.js';
 import { errorHandler } from '#middlewares/error-handler.js';
+import { corsConfig } from '#configs/cors.js';
 
 export const initializeApp = async () => {
     const app = express();
     const httpServer = http.createServer(app);
 
+    app.use(cors(corsConfig));
     // Cookie parser middleware
     app.use(cookieParser());
     // Body parser middleware

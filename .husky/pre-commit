@@ -1,3 +1,6 @@
 cd server
 pnpm run lint
 pnpm run build
+cd ../client
+pnpm run lint
+pnpm run build
